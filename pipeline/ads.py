@@ -250,6 +250,9 @@ KINDS["ad_corkboard"] = ad_corkboard
 from ads_extra37 import ad_dough  # noqa: E402  (2026-11-28)
 
 KINDS["ad_dough"] = ad_dough
+from ads_extra38 import ad_chalkboard  # noqa: E402  (2026-11-29)
+
+KINDS["ad_chalkboard"] = ad_chalkboard
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
