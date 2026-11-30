@@ -256,6 +256,9 @@ KINDS["ad_chalkboard"] = ad_chalkboard
 from ads_extra39 import ad_clothesline  # noqa: E402  (2026-11-29, replaces ad_chalkboard for the day)
 
 KINDS["ad_clothesline"] = ad_clothesline
+from ads_extra40 import ad_dollhouse  # noqa: E402  (2026-11-30)
+
+KINDS["ad_dollhouse"] = ad_dollhouse
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
