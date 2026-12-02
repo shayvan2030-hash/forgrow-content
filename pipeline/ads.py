@@ -259,6 +259,9 @@ KINDS["ad_clothesline"] = ad_clothesline
 from ads_extra40 import ad_dollhouse  # noqa: E402  (2026-11-30)
 
 KINDS["ad_dollhouse"] = ad_dollhouse
+from ads_extra41 import ad_constellation  # noqa: E402  (2026-12-02)
+
+KINDS["ad_constellation"] = ad_constellation
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
