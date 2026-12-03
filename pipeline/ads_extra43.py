@@ -197,7 +197,6 @@ def scene(sc, w=940):
         return g + "</svg>"
     if k == "one":
         g = f"<svg width='{w}' height='640' viewBox='0 0 {w} 640'>"
-        g += bunting(30, 910, 40, 30, 10)
         g += floor(560)
         g += cafe(470, 560, 300)
         for x, h, f in ((120, 140, MINT), (230, 126, MINT_L), (710, 132, MINT), (820, 142, MINT_L)):
