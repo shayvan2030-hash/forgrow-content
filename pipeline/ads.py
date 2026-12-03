@@ -265,6 +265,9 @@ KINDS["ad_constellation"] = ad_constellation
 from ads_extra42 import ad_park  # noqa: E402  (2026-12-02, replaces ad_constellation for the day)
 
 KINDS["ad_park"] = ad_park
+from ads_extra43 import ad_pinata  # noqa: E402  (2026-12-03)
+
+KINDS["ad_pinata"] = ad_pinata
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
