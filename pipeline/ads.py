@@ -274,6 +274,9 @@ KINDS["ad_streetlamp"] = ad_streetlamp
 from ads_extra45 import ad_vending  # noqa: E402  (2026-12-09)
 
 KINDS["ad_vending"] = ad_vending
+from ads_extra46 import ad_boomerang  # noqa: E402  (2026-12-10)
+
+KINDS["ad_boomerang"] = ad_boomerang
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
