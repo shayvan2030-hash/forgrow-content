@@ -283,9 +283,9 @@ KINDS["ad_orchard"] = ad_orchard
 from ads_extra48 import ad_giftbox  # noqa: E402  (2026-12-12)
 
 KINDS["ad_giftbox"] = ad_giftbox
-from ads_extra49 import ad_roadworks  # noqa: E402  (2026-12-13)
+from ads_extra49 import ad_feeder  # noqa: E402  (2026-12-13)
 
-KINDS["ad_roadworks"] = ad_roadworks
+KINDS["ad_feeder"] = ad_feeder
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
