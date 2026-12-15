@@ -289,6 +289,9 @@ KINDS["ad_feeder"] = ad_feeder
 from ads_extra50 import ad_iceberg  # noqa: E402  (2026-12-14)
 
 KINDS["ad_iceberg"] = ad_iceberg
+from ads_extra51 import ad_junction  # noqa: E402  (2026-12-15)
+
+KINDS["ad_junction"] = ad_junction
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
