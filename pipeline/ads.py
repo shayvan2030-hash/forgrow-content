@@ -292,6 +292,9 @@ KINDS["ad_iceberg"] = ad_iceberg
 from ads_extra51 import ad_junction  # noqa: E402  (2026-12-15)
 
 KINDS["ad_junction"] = ad_junction
+from ads_extra52 import ad_balloons  # noqa: E402  (2026-12-16)
+
+KINDS["ad_balloons"] = ad_balloons
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
