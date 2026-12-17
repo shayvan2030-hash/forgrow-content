@@ -295,6 +295,9 @@ KINDS["ad_junction"] = ad_junction
 from ads_extra52 import ad_balloons  # noqa: E402  (2026-12-16)
 
 KINDS["ad_balloons"] = ad_balloons
+from ads_extra53 import ad_barrel  # noqa: E402  (2026-12-17)
+
+KINDS["ad_barrel"] = ad_barrel
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
