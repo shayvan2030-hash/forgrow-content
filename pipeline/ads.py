@@ -301,6 +301,9 @@ KINDS["ad_barrel"] = ad_barrel
 from ads_extra54 import ad_skyline  # noqa: E402  (2026-12-18)
 
 KINDS["ad_skyline"] = ad_skyline
+from ads_extra55 import ad_snowglobe  # noqa: E402  (2026-12-19)
+
+KINDS["ad_snowglobe"] = ad_snowglobe
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
