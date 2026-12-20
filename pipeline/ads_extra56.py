@@ -1,144 +1,153 @@
 """Extra ad layouts, set 56 (added 2026-12-20).
 
-ad_doorframe — carousel on a pale lavender-mist wallpaper background with faint vertical pinstripes and tiny music notes:
-               a DOORFRAME HEIGHT CHART (new illustration type: wooden door frame with pencil height marks that climb
-               over the years, children who grew tall and walk out of the door). Business problem: AN AUDIENCE THAT
-               GREW OUT OF THE BUSINESS. A small music school for children (fictional, "המחשה") has had its account for
-               years; most followers joined when their kids started lessons, the kids grew up, the parents still send a
-               heart but no longer need lessons, and the young families who start now do not know the school. A relevant
-               organic audience = parents whose children are starting now; the route (discover -> follow -> keep seeing ->
-               understand the offer -> maybe reach out or sign up) is shown as five height marks on a measuring strip,
-               climbing from 1 at the bottom to 5 at the top. ForGrow only with the approved wording. No numbers, no
-               dashboards, no real brands. Original logo on a navy tile.
+ad_bleachers — carousel on a pale grass-court background with faint white court lines: STADIUM BLEACHERS full of flat
+               CARDBOARD CUTOUT spectators on sticks (new illustration type). Business problem: A FOLLOWER COUNT THAT
+               LOOKS LIKE A CROWD BUT IS NOT AN AUDIENCE (a followers package bought once, or follow-for-follow). A small
+               jewellery studio (fictional, "המחשה") sees full stands, but seen from the side the "fans" are cardboard:
+               they do not watch, ask or buy. A relevant organic audience = fewer but real people who care about what the
+               studio makes; the route (discover -> follow -> keep seeing -> understand the offer -> maybe reach out or
+               buy) is shown as five bleacher steps climbing from 1 (bottom) to 5 (top). ForGrow only with the approved
+               wording. No numbers, no dashboards, no real brands. Original logo on a navy tile.
 """
 from ads_extra28 import tag, label, arrow, bubble
 from ads_extra31 import frame, heart, MINT, MINT_L, INK, MINT_D, SUB, GREY, GREY_D
 
-BG = "#ECE8F4"
-STRIPE = "#DFD9EC"
-NOTE = "#D2CAE4"
-WOOD = "#C99366"
-WOOD_D = "#9C6A42"
-ROOM = "#FFF4DE"
-FLOOR = "#E3CBA6"
+BG = "#E6F0E4"
+LINE = "#F7FBF6"
+SEAT = "#8799DB"
+SEAT_D = "#5E6FB8"
+CARD = "#D9C3A0"
+CARD_D = "#B89B6E"
+STALL = "#FFFDF8"
 
 
-def note(x, y, s=1.0, col=INK, op=1):
-    """Eighth note (generic music symbol)."""
-    return (f"<g opacity='{op}'><ellipse cx='{x:.1f}' cy='{y:.1f}' rx='{11 * s:.1f}' ry='{8 * s:.1f}' transform='rotate(-20 {x:.1f} {y:.1f})' fill='{col}'/>"
-            f"<line x1='{x + 9 * s:.1f}' y1='{y - 2 * s:.1f}' x2='{x + 9 * s:.1f}' y2='{y - 40 * s:.1f}' stroke='{col}' stroke-width='{4 * s:.1f}'/>"
-            f"<path d='M {x + 9 * s:.1f},{y - 40 * s:.1f} q {14 * s:.1f},{8 * s:.1f} {12 * s:.1f},{24 * s:.1f}' fill='none' stroke='{col}' stroke-width='{4 * s:.1f}' stroke-linecap='round'/></g>")
-
-
-def figure(cx, by, h, fill, dash=False, op=1, bag=False):
-    """Slim standing figure (head, rounded torso, two legs). Tall = grown-up kid, short = child."""
-    d = " stroke-dasharray='7 6'" if dash else ""
-    hr = h * .115
-    tw = h * .36
-    ty = by - h + 2 * hr + h * .02
-    lh = h * .4
-    g = f"<g opacity='{op}'>"
-    for lx in (cx - tw * .22, cx + tw * .22):
-        g += (f"<rect x='{lx - h * .05:.1f}' y='{by - lh:.1f}' width='{h * .1:.1f}' height='{lh:.1f}' rx='{h * .04:.1f}' "
-              f"fill='{fill}' stroke='{INK}' stroke-width='4'{d}/>")
-    if bag:
-        g += (f"<rect x='{cx - tw * .78:.1f}' y='{ty + h * .04:.1f}' width='{tw * .4:.1f}' height='{h * .26:.1f}' rx='{h * .04:.1f}' "
-              f"fill='{GREY}' stroke='{INK}' stroke-width='4'/>")
-    g += (f"<path d='M {cx - tw / 2:.1f},{by - lh + h * .04:.1f} L {cx - tw / 2:.1f},{ty + tw * .4:.1f} "
-          f"Q {cx - tw / 2:.1f},{ty:.1f} {cx:.1f},{ty:.1f} Q {cx + tw / 2:.1f},{ty:.1f} {cx + tw / 2:.1f},{ty + tw * .4:.1f} "
-          f"L {cx + tw / 2:.1f},{by - lh + h * .04:.1f} Z' fill='{fill}' stroke='{INK}' stroke-width='4' stroke-linejoin='round'{d}/>")
-    g += f"<circle cx='{cx:.1f}' cy='{by - h + hr:.1f}' r='{hr:.1f}' fill='{fill}' stroke='{INK}' stroke-width='4'{d}/>"
-    return g + "</g>"
-
-
-def doorframe(x, top, w, h, open_door=True):
-    """Wooden door frame; the opening shows a warm room. Returns svg and the jamb x (right jamb, where marks go)."""
-    t = 34
-    g = f"<rect x='{x + 10}' y='{top + 12}' width='{w}' height='{h}' fill='{INK}' opacity='.1'/>"
-    g += f"<rect x='{x}' y='{top}' width='{w}' height='{h}' fill='{WOOD}' stroke='{INK}' stroke-width='5'/>"
-    ix, iw = x + t, w - 2 * t
-    g += f"<rect x='{ix}' y='{top + t}' width='{iw}' height='{h - t}' fill='{ROOM}' stroke='{INK}' stroke-width='4'/>"
-    g += f"<path d='M {ix},{top + h} L {ix + iw},{top + h} L {ix + iw},{top + h - 60} L {ix},{top + h - 60} Z' fill='{FLOOR}'/>"
-    if open_door:
-        g += (f"<path d='M {ix},{top + t} L {ix + iw * .32},{top + t + 40} L {ix + iw * .32},{top + h - 18} L {ix},{top + h} Z' "
-              f"fill='#F7F3EC' stroke='{INK}' stroke-width='4' stroke-linejoin='round'/>"
-              f"<circle cx='{ix + iw * .27:.1f}' cy='{top + h * .56:.1f}' r='7' fill='{INK}'/>")
+def cutout(cx, by, h, side=False, fallen=False):
+    """Flat cardboard spectator on a stick. side=True shows it edge-on (a thin board with a prop stick)."""
+    hr = h * .2
+    if fallen:
+        return (f"<g transform='rotate(-78 {cx:.1f} {by:.1f})'>{cutout(cx, by, h)}</g>")
+    if side:
+        return (f"<rect x='{cx - 4:.1f}' y='{by - h:.1f}' width='8' height='{h:.1f}' rx='3' fill='{CARD_D}' stroke='{INK}' stroke-width='3'/>"
+                f"<line x1='{cx + 2:.1f}' y1='{by - h * .55:.1f}' x2='{cx + h * .32:.1f}' y2='{by:.1f}' stroke='{CARD_D}' stroke-width='6' stroke-linecap='round'/>")
+    g = (f"<line x1='{cx:.1f}' y1='{by - h * .5:.1f}' x2='{cx:.1f}' y2='{by:.1f}' stroke='{CARD_D}' stroke-width='7'/>"
+         f"<path d='M {cx - h * .28:.1f},{by - h * .18:.1f} Q {cx - h * .28:.1f},{by - h * .62:.1f} {cx:.1f},{by - h * .62:.1f} "
+         f"Q {cx + h * .28:.1f},{by - h * .62:.1f} {cx + h * .28:.1f},{by - h * .18:.1f} Z' fill='{CARD}' stroke='{INK}' stroke-width='3.5' stroke-linejoin='round'/>"
+         f"<circle cx='{cx:.1f}' cy='{by - h + hr:.1f}' r='{hr:.1f}' fill='{CARD}' stroke='{INK}' stroke-width='3.5'/>"
+         f"<path d='M {cx - hr * .45:.1f},{by - h + hr * 1.15:.1f} q {hr * .45:.1f},{hr * .35:.1f} {hr * .9:.1f},0' fill='none' stroke='{INK}' stroke-width='2.5' stroke-linecap='round'/>")
     return g
 
 
-def marks(jx, top, items, lw=70):
-    """Pencil height marks on the right jamb. items: (y, text, state) with state 'old' (grey) / 'new' (mint) / 'empty'."""
+def fan(cx, by, h, fill, heart_=False, up=False):
+    """Real spectator (round, with arms). up=True: one arm raised."""
+    hr = h * .2
+    g = (f"<path d='M {cx - h * .3:.1f},{by:.1f} Q {cx - h * .3:.1f},{by - h * .6:.1f} {cx:.1f},{by - h * .6:.1f} "
+         f"Q {cx + h * .3:.1f},{by - h * .6:.1f} {cx + h * .3:.1f},{by:.1f} Z' fill='{fill}' stroke='{INK}' stroke-width='4' stroke-linejoin='round'/>"
+         f"<circle cx='{cx:.1f}' cy='{by - h + hr:.1f}' r='{hr:.1f}' fill='{fill}' stroke='{INK}' stroke-width='4'/>")
+    if up:
+        g += (f"<path d='M {cx + h * .2:.1f},{by - h * .45:.1f} L {cx + h * .4:.1f},{by - h * .95:.1f}' stroke='{INK}' stroke-width='{h * .1 + 4:.1f}' stroke-linecap='round'/>"
+              f"<path d='M {cx + h * .2:.1f},{by - h * .45:.1f} L {cx + h * .4:.1f},{by - h * .95:.1f}' stroke='{fill}' stroke-width='{h * .1:.1f}' stroke-linecap='round'/>")
+    if heart_:
+        g += heart(cx - h * .05, by - h * 1.2, h / 90, MINT, INK)
+    return g
+
+
+def stands(x0, y0, rows, rw, rh, step=40):
+    """Bleachers seen from the front-side: `rows` benches, each `rh` tall, set back by `step`. Returns svg and bench tops."""
     g = ""
-    for y, txt, st in items:
-        col = {"old": GREY_D, "new": MINT_D, "empty": GREY_D}[st]
-        d = " stroke-dasharray='8 6'" if st == "empty" else ""
-        g += f"<line x1='{jx - 4}' y1='{y}' x2='{jx + lw}' y2='{y}' stroke='{col}' stroke-width='6' stroke-linecap='round'{d}/>"
-        if txt:
-            fill = MINT_L if st == "new" else "#FFFFFF"
-            g += tag(jx + lw + 20 + (len(txt) * 26 * .55 + 40) / 2, y + 2, txt, fill, col if st != "new" else INK, 26,
-                     INK if st == "new" else None)
+    tops = []
+    for i in range(rows):
+        y = y0 - i * rh
+        x = x0 + i * step / 2
+        w = rw - i * step
+        g += f"<rect x='{x:.1f}' y='{y - 22:.1f}' width='{w:.1f}' height='22' rx='4' fill='{SEAT}' stroke='{INK}' stroke-width='4'/>"
+        g += f"<rect x='{x + 6:.1f}' y='{y:.1f}' width='{w - 12:.1f}' height='{rh - 22:.1f}' fill='{SEAT_D}' opacity='.35'/>"
+        tops.append((x, y - 22, w))
+    g = f"<rect x='{x0 - 6}' y='{y0 + rh - 22:.1f}' width='{rw + 12}' height='14' rx='4' fill='{INK}' opacity='.12'/>" + g
+    return g, tops
+
+
+def stall(cx, by, s=1.0):
+    """Small jewellery stall with a mint awning and a ring sign."""
+    w, h = 220 * s, 150 * s
+    x, y = cx - w / 2, by - h
+    g = f"<rect x='{x:.1f}' y='{y:.1f}' width='{w:.1f}' height='{h:.1f}' fill='{STALL}' stroke='{INK}' stroke-width='{4 * s:.1f}'/>"
+    n = 5
+    for k in range(n):
+        g += (f"<path d='M {x + k * w / n:.1f},{y:.1f} h {w / n:.1f} v {28 * s:.1f} a {w / n / 2:.1f} {w / n / 2:.1f} 0 0 1 {-w / n:.1f} 0 Z' "
+              f"fill='{MINT if k % 2 == 0 else '#FFFFFF'}' stroke='{INK}' stroke-width='{3 * s:.1f}'/>")
+    g += f"<rect x='{x + 20 * s:.1f}' y='{by - 60 * s:.1f}' width='{w - 40 * s:.1f}' height='{46 * s:.1f}' rx='{6 * s:.1f}' fill='#C9D3E8' stroke='{INK}' stroke-width='{3 * s:.1f}'/>"
+    rx, ry = cx, y - 46 * s
+    g += (f"<circle cx='{rx:.1f}' cy='{ry:.1f}' r='{24 * s:.1f}' fill='none' stroke='{INK}' stroke-width='{8 * s:.1f}'/>"
+          f"<circle cx='{rx:.1f}' cy='{ry:.1f}' r='{24 * s:.1f}' fill='none' stroke='#F2C94C' stroke-width='{4 * s:.1f}'/>"
+          f"<path d='M {rx - 12 * s:.1f},{ry - 26 * s:.1f} l {12 * s:.1f},{-16 * s:.1f} l {12 * s:.1f},{16 * s:.1f} l {-12 * s:.1f},{10 * s:.1f} Z' "
+          f"fill='{MINT_L}' stroke='{INK}' stroke-width='{3 * s:.1f}' stroke-linejoin='round'/>"
+          f"<line x1='{rx:.1f}' y1='{y:.1f}' x2='{rx:.1f}' y2='{ry + 24 * s:.1f}' stroke='{INK}' stroke-width='{3 * s:.1f}'/>")
+    return g
+
+
+def fill_row(top, kind, n, h, seed=0):
+    x, y, w = top
+    g = ""
+    for k in range(n):
+        cx = x + w * (k + .5) / n
+        if kind == "cut":
+            g += cutout(cx, y + 4, h)
+        elif kind == "side":
+            g += cutout(cx, y + 4, h, side=True)
     return g
 
 
 def scene(sc, w=940):
     k = sc["kind"]
     if k == "intro":
-        g = f"<svg width='{w}' height='880' viewBox='0 0 {w} 880'>"
-        fx, ft, fw, fh = 230, 40, 360, 800
-        g += doorframe(fx, ft, fw, fh)
-        jx = fx + fw - 17
-        g += marks(jx, ft, [(250, "גדלו איתכם", "old"), (330, "", "old"), (410, "", "old"), (490, "", "old"),
-                            (660, "ומי מתחיל עכשיו?", "empty")])
-        # grown-up kid (head at the top mark) walking out of the frame, grey hearts
-        g += figure(130, 840, 580, "#FFFFFF")
-        g += heart(130, 200, 1.4, "#FFFFFF", GREY_D) + heart(40, 330, 1.1, "#FFFFFF", GREY_D)
-        g += bubble(410, 660, 42)
-        g += note(870, 450, 1.4, MINT_D)
+        g = f"<svg width='{w}' height='860' viewBox='0 0 {w} 860'>"
+        s, tops = stands(60, 560, 4, 820, 120)
+        g += s
+        for i, t in enumerate(tops[::-1]):
+            g += fill_row(t, "cut", 7, 110)
+        g += stall(470, 840, 1.15)
+        g += tag(160, 790, "היציע נראה מלא", "#FFFFFF", GREY_D, 28)
+        g += bubble(800, 740, 44)
         return g + "</svg>"
     if k == "far":
         g = f"<svg width='{w}' height='760' viewBox='0 0 {w} 760'>"
-        fx, ft, fw, fh = 420, 20, 330, 720
-        g += doorframe(fx, ft, fw, fh)
-        jx = fx + fw - 17
-        g += marks(jx, ft, [(200, "", "old"), (260, "", "old"), (320, "", "old")], 50)
-        # grown-up kids leaving to the left with grey hearts
-        for x, h in ((300, 560), (130, 540)):
-            g += figure(x, 740, h, "#FFFFFF")
-        g += heart(300, 130, 1.3, "#FFFFFF", GREY_D) + heart(130, 150, 1.2, "#FFFFFF", GREY_D)
-        g += arrow(250, 60, 90, 60, GREY_D, 6)
-        # empty low spot inside the frame: no new kids
-        g += figure(610, 740, 250, "none", dash=True)
-        g += bubble(610, 410, 40)
+        s, tops = stands(60, 560, 4, 820, 120)
+        g += s
+        for t in tops[::-1]:
+            g += fill_row(t, "side", 7, 110)
+        g += cutout(250, 680, 110, fallen=True)
+        g += tag(470, 730, "מהצד רואים: קרטון", "#FFFFFF", GREY_D, 30)
         return g + "</svg>"
     if k == "near":
         g = f"<svg width='{w}' height='780' viewBox='0 0 {w} 780'>"
-        fx, ft, fw, fh = 250, 20, 360, 740
-        g += doorframe(fx, ft, fw, fh)
-        jx = fx + fw - 17
-        g += marks(jx, ft, [(200, "", "old"), (260, "", "old"), (510, "מתחילים עכשיו", "new")])
-        # parent outside, two small kids inside the frame next to the new mark
-        g += figure(130, 760, 540, MINT_L)
-        g += figure(390, 760, 260, MINT) + figure(510, 760, 230, MINT_L)
-        g += heart(130, 170, 1.4, MINT, INK) + heart(450, 440, 1.2, MINT, INK)
-        g += note(860, 420, 1.3, MINT_D) + note(820, 640, 1.2, MINT_D)
+        s, tops = stands(210, 470, 2, 520, 120)
+        g += s
+        (x0, y0, w0), (x1, y1, w1) = tops
+        g += fan(x1 + w1 * .25, y1 + 4, 110, MINT_L, True) + fan(x1 + w1 * .72, y1 + 4, 110, MINT, True)
+        g += fan(x0 + w0 * .12, y0 + 4, 120, MINT, False, True) + fan(x0 + w0 * .5, y0 + 4, 120, MINT_L) + fan(x0 + w0 * .88, y0 + 4, 120, MINT)
+        g += stall(470, 760, 1.1)
         return g + "</svg>"
     if k == "route":
         labels = sc["labels"]; n = len(labels)
         g = f"<svg width='{w}' height='900' viewBox='0 0 {w} 900'>"
-        sx = 800
-        g += f"<rect x='{sx - 40}' y='20' width='80' height='860' rx='10' fill='{WOOD}' stroke='{INK}' stroke-width='5'/>"
-        for t in range(0, 840, 42):
-            ln = 34 if t % 84 == 0 else 20
-            g += f"<line x1='{sx - 40}' y1='{40 + t}' x2='{sx - 40 + ln}' y2='{40 + t}' stroke='{WOOD_D}' stroke-width='3'/>"
         rh = 168
         for i, l in enumerate(labels):
             last = i == n - 1
-            cy = 800 - i * rh
-            g += f"<line x1='{sx - 70}' y1='{cy}' x2='{sx + 60}' y2='{cy}' stroke='{MINT_D if not last else GREY_D}' stroke-width='7' stroke-linecap='round'{' stroke-dasharray=\"10 8\"' if last else ''}/>"
-            g += f"<circle cx='{sx + 80}' cy='{cy}' r='30' fill='{'#FFFFFF' if last else MINT}' stroke='{INK}' stroke-width='4'{' stroke-dasharray=\"7 5\"' if last else ''}/>"
-            g += label(sx + 80, cy + 12, str(i + 1), INK, 34)
+            y = 860 - i * rh
+            bx = 690
+            bw = 230
+            g += f"<rect x='{bx}' y='{y - 26}' width='{bw}' height='26' rx='5' fill='{SEAT}' stroke='{INK}' stroke-width='4'/>"
+            g += f"<rect x='{bx + 8}' y='{y}' width='{bw - 16}' height='{rh - 26 if i else 20}' fill='{SEAT_D}' opacity='.3'/>"
+            cy = y - 70
+            if not last:
+                g += fan(bx + 70, y - 24, 80, MINT if i % 2 == 0 else MINT_L)
+            else:
+                g += (f"<g opacity='.9'><circle cx='{bx + 70}' cy='{y - 24 - 64}' r='16' fill='none' stroke='{GREY_D}' stroke-width='4' stroke-dasharray='6 5'/>"
+                      f"<path d='M {bx + 46},{y - 24} Q {bx + 46},{y - 72} {bx + 70},{y - 72} Q {bx + 94},{y - 72} {bx + 94},{y - 24}' fill='none' stroke='{GREY_D}' stroke-width='4' stroke-dasharray='6 5'/></g>")
+            g += f"<circle cx='{bx + 165}' cy='{cy}' r='30' fill='{'#FFFFFF' if last else MINT}' stroke='{INK}' stroke-width='4'{' stroke-dasharray=\"7 5\"' if last else ''}/>"
+            g += label(bx + 165, cy + 12, str(i + 1), INK, 34)
             tw = len(l) * 38 * .56 + 52
-            rx = sx - 100 - tw
+            rx = bx - 30 - tw
             d = " stroke-dasharray='8 6'" if last else ""
             g += (f"<rect x='{rx:.1f}' y='{cy - 34}' width='{tw:.1f}' height='68' rx='34' fill='#FFFFFF' "
                   f"stroke='{INK}' stroke-width='4'{d}/>")
@@ -146,29 +155,27 @@ def scene(sc, w=940):
         return g + "</svg>"
     if k == "both":
         g = f"<svg width='{w}' height='720' viewBox='0 0 {w} 720'>"
-        fx, ft, fw, fh = 120, 20, 330, 680
-        g += doorframe(fx, ft, fw, fh)
-        jx = fx + fw - 17
-        g += marks(jx, ft, [(180, "מי שגדל איתכם", "old"), (240, "", "old"), (470, "מי שמתחיל עכשיו", "new")])
-        g += figure(300, 700, 240, MINT) + figure(400, 700, 210, MINT_L)
-        g += heart(350, 400, 1.3, MINT, INK)
-        g += note(820, 640, 1.3, MINT_D)
+        s, tops = stands(330, 480, 2, 560, 120)
+        g += s
+        (x0, y0, w0), (x1, y1, w1) = tops
+        g += fan(x1 + w1 * .3, y1 + 4, 110, MINT_L, True) + fan(x1 + w1 * .72, y1 + 4, 110, MINT, True)
+        g += fan(x0 + w0 * .12, y0 + 4, 120, MINT) + fan(x0 + w0 * .5, y0 + 4, 120, MINT_L, False, True) + fan(x0 + w0 * .88, y0 + 4, 120, MINT)
+        # stack of cardboard cutouts set aside
+        for j in range(4):
+            g += f"<g transform='translate({-j * 14} {j * 6})'>{cutout(170, 600, 150)}</g>"
+        g += label(150, 660, "בלי קניית עוקבים", GREY_D, 28, 800)
         return g + "</svg>"
     return ""
 
 
-def wallpaper(end=False):
-    g = ""
-    for k in range(14):
-        x = 40 + k * 80
-        g += f"<line x1='{x}' y1='0' x2='{x}' y2='1350' stroke='{STRIPE}' stroke-width='6'/>"
-    for row in range(7):
-        for col in range(7):
-            x = 80 + col * 160 + (80 if row % 2 else 0)
-            y = 110 + row * 190
-            g += note(x, y, .9, NOTE)
+def court(end=False):
+    g = (f"<rect x='60' y='60' width='960' height='1230' rx='6' fill='none' stroke='{LINE}' stroke-width='10'/>"
+         f"<line x1='60' y1='675' x2='1020' y2='675' stroke='{LINE}' stroke-width='10'/>"
+         f"<circle cx='540' cy='675' r='150' fill='none' stroke='{LINE}' stroke-width='10'/>"
+         f"<rect x='300' y='60' width='480' height='240' fill='none' stroke='{LINE}' stroke-width='10'/>"
+         f"<rect x='300' y='1050' width='480' height='240' fill='none' stroke='{LINE}' stroke-width='10'/>")
     return f"<svg width='1080' height='1350' viewBox='0 0 1080 1350' style='position:absolute;inset:0;opacity:{.6 if end else 1}'>{g}</svg>"
 
 
-def ad_doorframe(spec):
-    return frame(spec, scene, wallpaper, BG)
+def ad_bleachers(spec):
+    return frame(spec, scene, court, BG)
