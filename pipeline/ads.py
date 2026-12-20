@@ -304,6 +304,10 @@ KINDS["ad_skyline"] = ad_skyline
 from ads_extra55 import ad_snowglobe  # noqa: E402  (2026-12-19)
 
 KINDS["ad_snowglobe"] = ad_snowglobe
+
+from ads_extra56 import ad_doorframe  # noqa: E402  (2026-12-20)
+
+KINDS["ad_doorframe"] = ad_doorframe
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
