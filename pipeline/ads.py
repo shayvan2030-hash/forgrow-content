@@ -317,6 +317,9 @@ KINDS["ad_wardrobe"] = ad_wardrobe
 from ads_extra59 import ad_ferris  # noqa: E402  (2026-12-23)
 
 KINDS["ad_ferris"] = ad_ferris
+from ads_extra60 import ad_bear  # noqa: E402  (2026-12-24)
+
+KINDS.update({"ad_bear": ad_bear})
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
