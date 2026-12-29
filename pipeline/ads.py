@@ -332,6 +332,9 @@ from ads_extra64 import ad_bubbles  # noqa: E402  (2026-12-28)
 
 KINDS.update({"ad_boots": ad_boots})
 KINDS.update({"ad_bubbles": ad_bubbles})
+from ads_extra65 import ad_octopus  # noqa: E402  (2026-12-29)
+
+KINDS.update({"ad_octopus": ad_octopus})
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
