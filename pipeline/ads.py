@@ -340,6 +340,10 @@ KINDS.update({"ad_alien": ad_alien})
 from ads_extra67 import ad_robot  # noqa: E402  (2026-12-31)
 
 KINDS.update({"ad_robot": ad_robot})
+
+from ads_extra68 import ad_penguins  # noqa: E402  (2027-01-01)
+
+KINDS.update({"ad_penguins": ad_penguins})
 VIDEO_KINDS = {"ad_shape_video": ad_shape_video, "ad_spotlight": ad_spotlight}
 
 
